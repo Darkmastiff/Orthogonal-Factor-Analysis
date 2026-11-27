@@ -1,0 +1,19 @@
+{
+  "id": "s08-rotation",
+  "data_kind": "simulation",
+  "display_label": "教学模拟 · 二维载荷坐标（非原 Varimax 输出）",
+  "source_file": "data/simulation/s08-rotation.json",
+  "source_locator": "points / parameter_defaults",
+  "extraction_method": "从只读 S07-S09.html 的六个二维示意点人工录入，未从原 R 或报告提取",
+  "verification": "演示数学几何性质；与原 fa 载荷和自动优化轨迹无关",
+  "extracted_at": "2026-11-26",
+  "parameter_defaults": { "angle": 25 },
+  "points": [
+    { "name": "A", "x": 0.75, "y": 0.25, "group": 0 },
+    { "name": "B", "x": 0.82, "y": 0.32, "group": 0 },
+    { "name": "C", "x": 0.66, "y": 0.18, "group": 0 },
+    { "name": "D", "x": 0.28, "y": 0.76, "group": 1 },
+    { "name": "E", "x": 0.35, "y": 0.83, "group": 1 },
+    { "name": "F", "x": 0.19, "y": 0.67, "group": 1 }
+  ]
+}

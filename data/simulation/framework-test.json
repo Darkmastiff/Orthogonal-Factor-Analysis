@@ -1,0 +1,16 @@
+{
+  "id": "framework-test",
+  "data_kind": "simulation",
+  "display_label": "教学模拟 · 框架测试",
+  "source_file": "data/simulation/framework-test.json",
+  "source_locator": "parameter_defaults / chart_series",
+  "extraction_method": "人工编写的合成示例，非原实验提取",
+  "verification": "仅用于框架交互测试；非原实验数值",
+  "extracted_at": null,
+  "parameter_defaults": { "angle": 30, "threshold": 0.5 },
+  "chart_series": [
+    { "name": "示意组 A", "value": 3 },
+    { "name": "示意组 B", "value": 5 },
+    { "name": "示意组 C", "value": 4 }
+  ]
+}

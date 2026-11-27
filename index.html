@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>正交因子分析 · 32 场景课堂演示</title>
+  <link rel="stylesheet" href="./assets/libs/katex/katex.min.css">
+  <link rel="stylesheet" href="./assets/libs/highlight/styles/github-dark.min.css">
+  <link rel="stylesheet" href="./assets/css/presentation.css">
+  <script src="./assets/libs/echarts/echarts.min.js"></script>
+  <script src="./assets/libs/katex/katex.min.js"></script>
+  <script src="./assets/libs/gsap/gsap.min.js"></script>
+  <script src="./assets/libs/highlight/highlight.min.js"></script>
+  <script src="./assets/libs/highlight/languages/r.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div id="app" class="stage">
+    <header class="top">
+       <div class="brand">STAT / LAB <span>正交因子分析 · 课堂演示</span></div>
+      <button id="catalog-toggle" class="pill" aria-controls="catalog" aria-expanded="false">场景目录</button>
+    </header>
+    <main class="slide" aria-live="polite">
+      <div class="slide-heading">
+        <div><div id="eyebrow" class="eyebrow"></div><h1 id="title"></h1></div>
+        <div id="source-badge" class="badge"></div>
+      </div>
+      <section id="formula" class="formula" aria-label="顶部核心公式"></section>
+      <section id="content" class="content" aria-label="主展示区域"></section>
+      <footer class="slide-foot"><p id="takeaway"></p><button id="source-toggle" class="text-button" aria-expanded="false">来源与说明 ⓘ</button></footer>
+      <div id="source-panel" class="source-panel" hidden></div>
+    </main>
+    <nav class="controls" aria-label="演示控制" hidden>
+      <button id="prev" title="上一阶段">上一阶段</button>
+      <span id="position" class="position"></span>
+      <button id="next" title="下一阶段">下一阶段</button>
+      <span class="divider"></span>
+      <button id="step-back">上步</button>
+      <button id="play">播放</button>
+      <button id="step-next">下步</button>
+      <button id="replay" title="从第一步重播">重播动画</button>
+      <span id="step-count" class="step-count"></span>
+      <span class="spacer"></span>
+      <button id="reset" title="恢复本场景参数基线">一键复原参数</button>
+      <button id="return" title="返回研究支线前的主线" hidden>返回主线</button>
+      <button id="fullscreen">主体放大</button>
+    </nav>
+    <nav class="touch-controls" aria-label="手机演示控制">
+      <button id="touch-prev" aria-label="上一阶段">← 上一阶段</button>
+      <span id="touch-step" aria-live="polite"></span>
+      <button id="touch-next" aria-label="下一阶段">下一阶段 →</button>
+      <button id="touch-formula" aria-label="展开或收起公式">F</button>
+      <button id="touch-focus" aria-label="放大或恢复主体">M</button>
+    </nav>
+    <aside id="catalog" class="catalog" hidden aria-label="场景目录">
+      <div class="catalog-heading"><strong>场景目录</strong><button id="catalog-close">关闭 ×</button></div>
+       <p>32 个正式场景；上方五个模板是框架测试。</p>
+      <div id="demo-list" class="catalog-list"></div>
+       <h2>正式演示场景</h2>
+      <div id="planned-list" class="catalog-list planned-list"></div>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "id": "t003-factor-model",
+  "data_kind": "simulation",
+  "display_label": "正交公共因子教学模拟；非原实验载荷",
+  "source_file": "02_GPT架构设计区/02_场景设计/S03.md；01_HTML设计原型/S01-S03.html",
+  "source_locator": "S03 恢复原型及模型图；原型 L=[[a,.2],[.6,.3],[.2,.7]]",
+  "extraction_method": "只读对照原型；保留单个教学参数 a，其余系数为原型示意固定值；数学复算 R=LLᵀ+Ψ",
+  "verification": "全范围 L 每行平方和≤1、Ψ 正对角、R 正定由自动化测试独立核对；非原报告输出",
+  "extracted_at": "2026-11-26",
+  "parameter_defaults": { "loading": 0.8 },
+  "fixed_loadings": [[null, 0.2], [0.6, 0.3], [0.2, 0.7]],
+  "variables": ["100米", "400米", "1500米"]
+}

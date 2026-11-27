@@ -1,0 +1,39 @@
+{
+  "id": "t003-group09",
+  "data_kind": "mixed",
+  "display_label": "原 Excel 独立复算 / 原报告打印结果 / 脚本方法",
+  "source_file": "01_原始实验材料区/实验报告4.R、实验报告4.doc；04_正式运行工程区/data/report/t004-report-extracted.json、data/extended/t003-group05.json、t003-group06.json、t003-group07.json、t003-group08.json",
+  "source_locator": "R 第 12–24 行和第 51–64 行；报告内嵌 image7.png、image14.png、image16.png；各组数据定位见本目录 JSON",
+  "extraction_method": "汇总脚本方法、原 Excel 独立复算和 T004 已核报告截图；不改动原始 Excel/R/.doc；百分比与检验值分列来源",
+  "verification": "原矩阵特征值占比、KMO、Bartlett 与七项比较为独立复算；T004 已从原 .doc 截图核对 PAF 51.46%、报告打印载荷、前十与中国第 13 名；真实 fa$weights、隐藏的第一题载荷与其余得分仍未知",
+  "first_question": {
+    "variables": 10,
+    "factors": 3,
+    "eigen_share_three": 0.641831998789403,
+    "paf_share_prototype_unverified": 0.514603674,
+    "paf_share_report_verified": 0.51460367,
+    "method": "fa(..., nfactors=3, fm=\"pa\", rotate=\"varimax\")"
+  },
+  "second_question": {
+    "rows": 55,
+    "variables": 7,
+    "components": 2,
+    "eigen_share_two": 0.9227616107022113,
+    "kmo_independent": 0.837964282838726,
+    "bartlett_chi2": 605.33545655554,
+    "bartlett_df": 21,
+    "bartlett_p": 1.2070341368673121e-114,
+    "china_rank_prototype_unverified": 13,
+    "china_rank_report_verified": 13,
+    "method": "principal(..., nfactors=2, rotate=\"varimax\", scores=TRUE, cor=TRUE)"
+  },
+  "flow": [
+    ["X", "55×7", "原始观测", "original-excel"],
+    ["Z", "55×7", "标准化", "independent"],
+    ["R", "7×7", "相关矩阵", "independent"],
+    ["A", "7×2", "主成分提取", "independent"],
+    ["B", "7×2", "正交旋转", "independent-prototype-checked"],
+    ["F", "55×2", "成分得分", "report-partial"],
+    ["Rank", "55×1", "升序排名", "report-partial"]
+  ]
+}

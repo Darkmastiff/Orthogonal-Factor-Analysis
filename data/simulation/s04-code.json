@@ -1,0 +1,12 @@
+{
+  "id": "s04-code",
+  "data_kind": "original",
+  "display_label": "原 R 脚本第一题 · 逐字展示",
+  "source_file": "01_原始实验材料区/实验报告4.R",
+  "source_locator": "第 1–24 行",
+  "extraction_method": "只读读取原 R 文件第 1–24 行；代码字符串与源行号保持原样，旧本机路径不改为工程路径",
+  "verification": "逐字比对原 R 第 1–24 行；原报告输出、分块解释与统计结论仍待核",
+  "extracted_at": "2026-11-26",
+  "parameter_defaults": {},
+  "notes": "只展示原脚本，不执行、不重算；代码块与当前行两层高亮同时存在。"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "s26-score",
+  "data_kind": "simulation",
+  "display_label": "教学模拟 · 三项矩阵乘加算例",
+  "source_file": "data/simulation/s26-score.json",
+  "source_locator": "z_row / w_column / expected_score",
+  "extraction_method": "从只读 S25-S27.html 的三变量教学示例录入，非原 R 的 fa$weights",
+  "verification": "三项算术可复核；结构示意 55 行未独立核对原 Excel；原实验实际得分系数 fa$weights 与得分均待核实",
+  "extracted_at": "2026-11-26",
+  "z_row": [-0.8, 0.4, -0.3],
+  "w_column": [0.5, -0.2, 0.4],
+  "expected_score": -0.6,
+  "parameter_defaults": { "w1": 0.5 },
+  "parameter_scope": "T002 第一批用户批准仅调整独立教学模拟的首项权重；工程暂定 -1 至 1、步长 0.05，非原实验参数。默认 0.5 来自三项教学示例；具体区间待 GPT/用户复核。",
+  "dimension_basis": "55 行来自只读 S25-S27.html 第 0 阶段的结构示意，未独立核对原 Excel 行数；7 变量与 2 成分可在只读原 R 第 32-33、50-52 行核对。55×7、7×2、55×2 仅是维度说明，不是已核的 fa$weights 或得分。",
+  "original_weights_status": "待核实；未在可读原 R/报告输出中确认"
+}

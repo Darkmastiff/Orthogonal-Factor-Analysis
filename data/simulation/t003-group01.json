@@ -1,0 +1,15 @@
+{
+  "id": "t003-group01-structure",
+  "data_kind": "mixed",
+  "display_label": "原 R 脚本维数 + 教学概念示意",
+  "source_file": "01_原始实验材料区/实验报告4.R；02_GPT架构设计区/02_场景设计/S01.md、S02.md",
+  "source_locator": "R 第 20、51–52 行；封面与研究目标见 S01/S02 设计末节",
+  "extraction_method": "只读核对第一题 nfactors=3、第二题 7 变量与 nfactors=2；成员文字及视觉示意依据原场景设计；连线非真实载荷",
+  "verification": "R 脚本维数已核对；概念节点与固定点为教学示意，不是原观测/报告结论",
+  "extracted_at": "2026-11-26",
+  "parameter_defaults": {},
+  "courses": ["100米", "跳远", "铅球", "跳高", "400米", "110米栏", "铁饼", "撑竿跳高", "标枪", "1500米"],
+  "races": ["100米", "200米", "400米", "800米", "1500米", "3000米", "马拉松"],
+  "factor_names": ["F1", "F2", "F3"],
+  "component_names": ["RC1", "RC2"]
+}

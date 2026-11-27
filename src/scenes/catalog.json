@@ -1,0 +1,1054 @@
+{
+  "notice": "T002 五个样板已验收归档；T003 九组 32/32 场景已实现并通过分组检查，未发布",
+  "demos": [
+    {
+      "id": "demo-a",
+      "type": "A",
+      "title": "R 代码逐行与分块",
+      "english": "Code walkthrough",
+      "data_kind": "simulation",
+      "data_ref": "framework-test",
+      "purpose": "框架测试：代码展示逻辑，不是原 R 脚本",
+      "formula": "\\htmlClass{term-code}{R}\\;\\longrightarrow\\;\\htmlClass{term-process}{\\text{步骤}}",
+      "formula_terms": [
+        "code",
+        "process"
+      ],
+      "code": "# 框架测试：以下不是原实验 R 脚本\nx <- c(3, 5, 4)  # 人工设定的示意序列\ncenter <- mean(x)\nscaled <- x - center\nprint(scaled)  # 检查示意变换",
+      "lines": [
+        "标明测试代码身份，不代替原脚本。",
+        "创建人工示意向量，与原实验无关。",
+        "计算示意序列的均值。",
+        "将示意值中心化，展示操作步骤。",
+        "打印测试结果；不作为实验结果。"
+      ],
+      "blocks": [
+        {
+          "name": "数据准备",
+          "start": 1,
+          "end": 2,
+          "description": "声明数据层并创建人工示意值。"
+        },
+        {
+          "name": "中心化",
+          "start": 3,
+          "end": 4,
+          "description": "依序执行均值和中心化。"
+        },
+        {
+          "name": "显示",
+          "start": 5,
+          "end": 5,
+          "description": "输出仅用来检验代码面板。"
+        }
+      ],
+      "takeaway": "行高亮与技术块是两种可切换的播放粒度。"
+    },
+    {
+      "id": "demo-b",
+      "type": "B",
+      "title": "公式 → SVG 图形",
+      "english": "Formula to geometry",
+      "data_kind": "simulation",
+      "data_ref": "framework-test",
+      "purpose": "教学模拟：世界向量固定，正交坐标轴旋转",
+      "formula": "\\boldsymbol{v}'=T(\\theta)^{\\mathsf T}\\boldsymbol{v}",
+      "fullFormula": "T(\\theta)^{\\mathsf T}T(\\theta)=I,\\quad\\boldsymbol{v}'=T(\\theta)^{\\mathsf T}\\boldsymbol{v}",
+      "formula_terms": [
+        "vector",
+        "angle",
+        "result"
+      ],
+      "steps": [
+        "固定世界坐标系中的向量",
+        "旋转坐标轴，读出新基底投影",
+        "核对正交性与向量长度"
+      ],
+      "parameter": {
+        "key": "angle",
+        "label": "教学模拟角度",
+        "min": -90,
+        "max": 90,
+        "step": 5,
+        "unit": "°",
+        "affects": "轴、投影、公式与读数联动"
+      },
+      "visual": "geometry",
+      "calculator": "passive-rotation",
+      "branch_to": "demo-c",
+      "takeaway": "向量固定、坐标轴旋转；变化的是向量在新基底中的坐标。"
+    },
+    {
+      "id": "demo-c",
+      "type": "C",
+      "title": "研究问题怎样进入",
+      "english": "Research branch",
+      "data_kind": "simulation",
+      "data_ref": "framework-test",
+      "purpose": "框架测试：研究支线导航，不提出实验真实结论",
+      "formula": "\\htmlClass{term-question}{\\text{问题}}\\;\\longrightarrow\\;\\htmlClass{term-evidence}{\\text{证据边界}}",
+      "formula_terms": [
+        "question",
+        "evidence"
+      ],
+      "steps": [
+        "提出测试问题：阈值变化影响什么？",
+        "划清边界：只改变显示，不重算原结果。",
+        "进入 D 模板验证导航与临时参数。"
+      ],
+      "branch_to": "demo-d",
+      "takeaway": "一个 C 问题页可进入 D 解决思路，并保留返回点。"
+    },
+    {
+      "id": "demo-d",
+      "type": "D",
+      "title": "交互验证与返回主线",
+      "english": "Interactive reasoning",
+      "data_kind": "simulation",
+      "data_ref": "framework-test",
+      "purpose": "教学模拟：人工示意数列，仅验证 ECharts 与阈值控件",
+      "formula": "\\htmlClass{term-criterion}{\\mathbf{1}[x\\geq t]}\\;\\longrightarrow\\;\\htmlClass{term-view}{\\text{显示}}",
+      "formula_terms": [
+        "criterion",
+        "view"
+      ],
+      "steps": [
+        "先识别测试阈值 t",
+        "高亮符合阈值的人工数据",
+        "观察视图变化，原值保持不变"
+      ],
+      "parameter": {
+        "key": "threshold",
+        "label": "教学模拟显示阈值",
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "unit": "",
+        "affects": "阈值线、筛选、计数与公式联动；柱值不变"
+      },
+      "visual": "chart",
+      "calculator": "threshold-view",
+      "return_to": "demo-b",
+      "takeaway": "返回主线不会写入原数据；复原只重置当前页参数。"
+    },
+    {
+      "id": "demo-e",
+      "type": "E",
+      "title": "分层汇总接口",
+      "english": "Summary template",
+      "data_kind": "simulation",
+      "data_ref": "framework-test",
+      "purpose": "框架测试：不汇总未核实的原实验结论",
+      "formula": "\\htmlClass{term-original}{\\text{原成果：待核实}}\\;\\ne\\;\\htmlClass{term-sim}{\\text{教学模拟}}",
+      "formula_terms": [
+        "original",
+        "sim"
+      ],
+      "summary": [
+        {
+          "label": "原实验成果",
+          "text": "待核实：T001 没有提取原实验统计量。"
+        },
+        {
+          "label": "补充计算",
+          "text": "无：T001 不做补充统计计算。"
+        },
+        {
+          "label": "教学模拟",
+          "text": "仅用合成向量测试图、参数与动画。"
+        },
+        {
+          "label": "局限",
+          "text": "正式数学场景须另立任务并由 GPT 审核。"
+        }
+      ],
+      "takeaway": "原成果、补充研究与教学模拟分开呈现。"
+    }
+  ],
+  "formal": [
+    {
+      "id": "s01",
+      "number": "01",
+      "type": "E",
+      "module": "s01",
+      "title": "多元统计分析（双语）· 实验四",
+      "english": "Orthogonal Factor Analysis",
+      "data_kind": "mixed",
+      "data_ref": "t003-group01-structure",
+      "badge": "封面 / 正交几何教学示意",
+      "purpose": "原场景设计封面文字；点为固定教学示意、轴正交旋转，非原实验观测",
+      "formula": "\\mathrm{Orthogonal\\ Factor\\ Analysis}",
+      "fullFormula": "\\text{实验四：正交因子分析}\\qquad\\operatorname{Cov}(F)=I",
+      "steps": ["实验题目与成员分工；正交示意轴缓慢旋转"],
+      "takeaway": "实验四 · 正交因子分析 / Orthogonal Factor Analysis"
+    },
+    {
+      "id": "s02",
+      "number": "02",
+      "type": "D",
+      "module": "s02",
+      "title": "实验问题与研究目标",
+      "english": "Research Questions & Objectives",
+      "data_kind": "mixed",
+      "data_ref": "t003-group01-structure",
+      "badge": "原 R 维数 / 概念示意",
+      "purpose": "原脚本第一题取 3 个因子、第二题 7 个变量取 2 个成分；连线仅是概念流程，非真实载荷",
+      "formula": "p\\longrightarrow m,\\quad m<p",
+      "fullFormula": "(X_1,\\ldots,X_p)\\longrightarrow(Y_1,\\ldots,Y_m),\\quad 10\\to3\\text{（公共因子）},\\;7\\to2\\text{（旋转成分）}",
+      "steps": ["原始运动项目与径赛变量", "维度收束：10→3、7→2", "共同研究问题与应用目标"],
+      "takeaway": "少数统计维度帮助概括多项运动成绩；示意连接不代表原实验载荷。"
+    },
+    {
+      "id": "s03",
+      "number": "03",
+      "type": "D",
+      "module": "s03",
+      "title": "正交因子模型 · 公共性与特殊方差",
+      "english": "Orthogonal Factor Model",
+      "data_kind": "simulation",
+      "data_ref": "t003-factor-model",
+      "badge": "教学模拟 / 非原载荷",
+      "purpose": "三变量二因子正交公共因子示例，R=LLᵀ+Ψ；不能当作第二题 PCA 的模型或原实验结果",
+      "calculator": "factor-model-demo",
+      "parameter": {
+        "key": "loading", "label": "100米教学载荷 l₁₁",
+        "min": 0, "max": 0.95, "step": 0.05, "unit": "",
+        "affects": "连线、共同度、特殊方差与相关矩阵同步变化"
+      },
+      "formula": "X=LF+\\varepsilon,\\quad R=LL^{\\mathsf T}+\\Psi",
+      "fullFormula": "E(F)=0,\\;\\operatorname{Cov}(F)=I,\\;\\operatorname{Cov}(F,\\varepsilon)=0,\\;R=LL^{\\mathsf T}+\\Psi,\\;\\psi_i=1-h_i^2",
+      "steps": ["观察两潜在因子到三个变量的载荷网络", "载荷平方流向共同度 h² 与特殊方差 ψ", "由 LLᵀ+Ψ 填充相关矩阵 R"],
+      "takeaway": "公共因子产生变量间相关，特殊方差补足各标准化变量方差；本页仅为教学模拟。"
+    },
+    {
+      "id": "s04",
+      "number": "04",
+      "type": "A",
+      "module": "s04",
+      "title": "实验一完整 R 代码 · 双层高亮",
+      "english": "R script I",
+      "data_kind": "original",
+      "data_ref": "s04-code",
+      "badge": "原 R 脚本 / 路径脱敏展示",
+      "purpose": "原 R 脚本第一题展示（公开版路径已脱敏）；旧本机路径只作历史代码，不作为工程读数路径",
+      "calculator": null,
+      "formula": "R\\;\\longrightarrow\\;\\{\\lambda_i\\}\\;\\longrightarrow\\;\\mathrm{PAF}\\;\\longrightarrow\\;\\mathrm{Varimax}",
+      "fullFormula": "R\\boldsymbol v_i=\\lambda_i\\boldsymbol v_i,\\qquad \\hat\\Psi=\\operatorname{diag}(1-h_i^2),\\qquad A,\\qquad T_{\\mathrm{varimax}}",
+      "formula_terms": [
+        "R",
+        "eigen",
+        "paf",
+        "varimax"
+      ],
+      "code": "# 第一题\nlibrary(readxl)\nlibrary(psych)\n\n# 读取相关系数矩阵\nR <- as.matrix(read_excel(\"C:/Users/<USER>/Desktop/十项运动成绩的相关系数矩阵.xlsx\",\n                          sheet = 1, col_names = FALSE))\nvars <- c(\"100米\",\"跳远\",\"铅球\",\"跳高\",\"400米\",\n          \"110米跨栏\",\"铁饼\",\"撑竿跳高\",\"标枪\",\"1500米\")\nrownames(R) <- colnames(R) <- vars\n\n# 特征值\neig <- eigen(R)\nprint(round(eig$values, 3))\n# 碎石图\nplot(eig$values, type = \"b\", pch = 19,\n     xlab = \"因子序号\", ylab = \"特征值\", main = \"碎石图\")\nabline(h = 1, lty = 2)\n\n# 取特征值>1的3个因子\nfa1 <- fa(R, nfactors = 3, rotate = \"varimax\", fm = \"pa\")\nprint(fa1$loadings, cutoff = 0.30)\nprint(fa1$communality)\nprint(fa1$Vaccounted)",
+      "source_line_start": 1,
+      "blocks": [
+        {
+          "name": "载入工具",
+          "start": 1,
+          "end": 4,
+          "description": "载入 readxl / psych；第 4 行为空行。"
+        },
+        {
+          "name": "读取相关矩阵",
+          "start": 5,
+          "end": 11,
+          "description": "读取相关矩阵、标记十个运动项目并命名行列；第 11 行为空行。"
+        },
+        {
+          "name": "特征值与碎石图",
+          "start": 12,
+          "end": 19,
+          "description": "对相关矩阵做特征分解，打印特征值并绘制碎石图；第 19 行为空行。"
+        },
+        {
+          "name": "三因子 PAF 与输出",
+          "start": 20,
+          "end": 24,
+          "description": "按特征值大于 1 取三因子，使用主轴因子法与 Varimax 旋转，输出载荷、共同度和贡献。"
+        }
+      ],
+      "code_steps": [
+        {
+          "block": 0,
+          "lines": [
+            1,
+            1
+          ],
+          "title": "题目注释",
+          "technical": "源文件第 1 行标明第一题；注释不执行。",
+          "math": "先确认代码属于第一题的相关矩阵分析。"
+        },
+        {
+          "block": 0,
+          "lines": [
+            2,
+            3
+          ],
+          "title": "载入工具",
+          "technical": "readxl 读取 Excel，psych 提供 fa() 等因子分析函数。",
+          "math": "准备读取相关矩阵并做特征分解与因子提取。"
+        },
+        {
+          "block": 1,
+          "lines": [
+            5,
+            5
+          ],
+          "title": "读取相关矩阵",
+          "technical": "第 5 行说明接下来读取 Excel 的相关矩阵。",
+          "math": "分析对象是 10×10 的相关系数矩阵，不是原始观测表。"
+        },
+        {
+          "block": 1,
+          "lines": [
+            6,
+            7
+          ],
+          "title": "read_excel",
+          "technical": "读取第 1 个工作表，无列名，转成矩阵；旧路径只展示。",
+          "math": "矩阵 R 的每个元素是两项目之间的 Pearson 相关系数。"
+        },
+        {
+          "block": 1,
+          "lines": [
+            8,
+            9
+          ],
+          "title": "十个项目名",
+          "technical": "用 vars 保存十个运动项目，供行列命名。",
+          "math": "变量顺序决定后续载荷图与矩阵的行列标签。"
+        },
+        {
+          "block": 1,
+          "lines": [
+            10,
+            10
+          ],
+          "title": "行列命名",
+          "technical": "rownames 与 colnames 同时设为 vars。",
+          "math": "相关矩阵对称，行名与列名必须一致。"
+        },
+        {
+          "block": 2,
+          "lines": [
+            12,
+            12
+          ],
+          "title": "特征值分解",
+          "technical": "第 12 行说明进入特征值计算。",
+          "math": "对 R 求特征对，得到每个正交方向上的方差。"
+        },
+        {
+          "block": 2,
+          "lines": [
+            13,
+            13
+          ],
+          "title": "eigen(R)",
+          "technical": "eigen() 返回特征值与特征向量。",
+          "math": "R v_i = λ_i v_i；特征值越大，该方向解释的方差越多。"
+        },
+        {
+          "block": 2,
+          "lines": [
+            14,
+            14
+          ],
+          "title": "打印特征值",
+          "technical": "round(..., 3) 只控制显示的小数位。",
+          "math": "用 λ>1 的经验规则判断保留几个因子。"
+        },
+        {
+          "block": 2,
+          "lines": [
+            15,
+            18
+          ],
+          "title": "碎石图",
+          "technical": "plot() 画特征值折线，abline(h=1) 加阈值线。",
+          "math": "碎石图看拐点；λ=1 是辅助规则，不是显著性检验。"
+        },
+        {
+          "block": 3,
+          "lines": [
+            20,
+            20
+          ],
+          "title": "三因子 PAF",
+          "technical": "第 20 行注释说明取特征值大于 1 的三个因子。",
+          "math": "因子数先由 λ>1 选出，再进入主轴因子法。"
+        },
+        {
+          "block": 3,
+          "lines": [
+            21,
+            21
+          ],
+          "title": "fa(...)",
+          "technical": "fa() 设 nfactors=3、rotate='varimax'、fm='pa'。",
+          "math": "PAF 拟合公共因子；Varimax 在正交约束下旋转载荷。"
+        },
+        {
+          "block": 3,
+          "lines": [
+            22,
+            22
+          ],
+          "title": "旋转载荷",
+          "technical": "print(..., cutoff=0.30) 只隐藏小于 0.30 的显示项。",
+          "math": "cutoff 不改变载荷数值，只影响打印结果。"
+        },
+        {
+          "block": 3,
+          "lines": [
+            23,
+            23
+          ],
+          "title": "共同度",
+          "technical": "fa1$communality 输出每个变量的共同度。",
+          "math": "h_i² 是三个公共因子解释的方差比例。"
+        },
+        {
+          "block": 3,
+          "lines": [
+            24,
+            24
+          ],
+          "title": "方差贡献",
+          "technical": "fa1$Vaccounted 输出旋转后的方差贡献。",
+          "math": "贡献率描述各因子解释的总方差，不等同于特征值占比。"
+        }
+      ],
+      "takeaway": "代码块与当前行两层高亮同时存在；原脚本逐字保留，统计结论仍以原件核实为准。"
+    },
+    {
+      "id": "s05", "number": "05", "type": "B", "module": "s05",
+      "title": "相关系数矩阵 · 从散点到原表", "english": "Correlation Matrix",
+      "data_kind": "mixed", "data_ref": "t003-group02",
+      "badge": "原 Excel 矩阵 / 教学散点",
+      "purpose": "10×10 矩阵逐格来自原 Excel；32 点双变量教学模拟与真实运动员数据无关",
+      "calculator": "correlation-teaching",
+      "parameter": {
+        "key": "rho", "label": "教学散点相关系数 ρ",
+        "min": -1, "max": 1, "step": 0.01, "unit": "",
+        "affects": "散点、离差积、协方差及示意 r；原 Excel 相关矩阵不变"
+      },
+      "formula": "r_{ij}=\\frac{\\operatorname{Cov}(X_i,X_j)}{s_is_j}",
+      "fullFormula": "r_{ij}=\\frac{\\sum_k(x_{ki}-\\bar x_i)(x_{kj}-\\bar x_j)}{\\sqrt{\\sum_k(x_{ki}-\\bar x_i)^2\\sum_k(x_{kj}-\\bar x_j)^2}}",
+      "steps": ["教学散点：中心与偏差", "偏差乘积汇成样本协方差与 r", "核对原 Excel 10×10 相关矩阵"],
+      "takeaway": "教学散点只用于解释 Pearson r；100 格原相关矩阵不随模拟系数改变。"
+    },
+    {
+      "id": "s06", "number": "06", "type": "B", "module": "s06",
+      "title": "特征值与因子数 · 两种方差不能混写", "english": "Eigenvalues & Retention",
+      "data_kind": "mixed", "data_ref": "t003-group02",
+      "badge": "原矩阵 / 独立特征分解",
+      "purpose": "原 Excel 的 10×10 矩阵经独立特征分解；二维椭圆仅示意特征方向，不是原实验前两因子坐标",
+      "calculator": "eigen-retention",
+      "parameter": {
+        "key": "retained", "label": "展示保留的特征方向 m",
+        "min": 1, "max": 10, "step": 1, "unit": "",
+        "affects": "高亮的碎石点、累计特征值占比和公式；不改变原矩阵或原脚本取三因子"
+      },
+      "formula": "R\\boldsymbol v_i=\\lambda_i\\boldsymbol v_i",
+      "fullFormula": "R=V\\Lambda V^{\\mathsf T},\\quad\\sum_i\\lambda_i=10,\\quad\\sum_{i=1}^{m}\\lambda_i/10\\ne\\text{PAF 贡献率}",
+      "steps": ["二维教学椭圆：方向与尺度", "原矩阵的 10 个独立复算特征值", "滑动保留数量，区分 PCA 特征值占比与 PAF"],
+      "takeaway": "前三个 λ>1，原矩阵特征值累计约 64.18%；不同于报告 PAF 贡献率 51.46%。"
+    },
+    {
+      "id": "s07", "number": "07", "type": "B", "module": "s07",
+      "title": "主轴因子提取 · 对角替换与共同度回写", "english": "Principal Axis Factoring",
+      "data_kind": "mixed", "data_ref": "t003-group02",
+      "badge": "原矩阵 / 补充计算步骤",
+      "purpose": "原 Excel 矩阵为输入；SMC 及四轮前三特征对平方和是独立补充计算，不是原 fa() 迭代日志",
+      "formula": "R^*=R-I+\\operatorname{diag}(h^2)",
+      "fullFormula": "h_i^{2(0)}=1-\\frac{1}{(R^{-1})_{ii}},\\quad R^{*(t)}=R-I+\\operatorname{diag}(h^{2(t)}),\\quad h_i^{2(t+1)}=\\sum_{k=1}^{3}(\\sqrt{\\lambda_k}v_{ik})^2",
+      "steps": ["原始 R：对角为 1", "SMC 初值写入约化矩阵对角", "取前三特征方向并回写 h²（补充计算 1）", "继续回写 h²（补充计算 2）", "继续回写 h²（补充计算 3）"],
+      "takeaway": "主轴法迭代估计共同方差；展示的更新是独立补充计算，不是原 R 的实际收敛轨迹。"
+    },
+    {
+      "id": "s09", "number": "09", "type": "B", "module": "s09",
+      "title": "第一题 · 旋转载荷矩阵", "english": "Rotated Factor Loadings",
+      "data_ref": "t003-group03", "data_kind": "mixed",
+      "badge": "原报告打印载荷",
+      "purpose": "原报告 10×3 打印矩阵；cutoff=0.30 隐藏项不能当 0，原型差异见来源记录",
+      "formula": "r_{ij}\\approx\\sum_k b_{ik}b_{jk}\\;(i\\ne j)",
+      "fullFormula": "h_i^2=\\sum_{k=1}^{3}b_{ik}^2,\\quad R\\approx BB^{\\mathsf T}+\\Psi;\\quad \\text{打印截断格未知，不能据此重建 }h_i^2",
+      "steps": ["打印矩阵概览", "PA1 结构", "PA2 结构", "PA3 结构"],
+      "takeaway": "打印阈值只改变显示，不改变模型的完整载荷与共同度。"
+    },
+    {
+      "id": "s10", "number": "10", "type": "C", "module": "s10",
+      "title": "第三因子如何命名？", "english": "Naming the Third Factor",
+      "data_ref": "t003-group03", "data_kind": "mixed",
+      "badge": "原报告打印载荷",
+      "purpose": "原报告打印 PA3：1500米 .692、400米 .364、撑竿跳高 .311",
+      "formula": "\\left|b_{1500,3}\\right|>\\left|b_{400,3}\\right|>\\left|b_{\\mathrm{pole},3}\\right|",
+      "fullFormula": "b_{1500,3}=0.692,\\;b_{400,3}=0.364,\\;b_{\\mathrm{pole},3}=0.311",
+      "steps": ["1500米打印载荷", "400米打印载荷", "撑竿跳高并非耐力项目"],
+      "takeaway": "不能只看最大载荷便断言因子的生理意义；撑竿跳高提示解释边界。"
+    },
+    {
+      "id": "s11", "number": "11", "type": "D", "module": "s11",
+      "title": "从相关与载荷证据解释 F3", "english": "Interpreting Factor Three",
+      "data_ref": "t003-group03", "data_kind": "mixed",
+      "badge": "原 Excel 相关 · 原报告打印载荷",
+      "purpose": "原 Excel 两对相关 .39/.17 与原报告 PA3 三项打印载荷；命名只作探索性建议",
+      "formula": "h_i^2=\\sum_k b_{ik}^2\\quad\\text{（需完整载荷）}",
+      "fullFormula": "r_{400,1500}=0.39,\\quad r_{\\mathrm{pole},1500}=0.17;\\quad b_{i3}^2\\text{仅为打印项平方，不能作为完整共同度}",
+      "steps": ["提出 F3 命名问题", "三项载荷关系", "载荷平方与原矩阵相关", "探索性建议与局限"],
+      "takeaway": "“速度耐力”仅为探索性命名；相关和载荷结构不证明因果。"
+    },
+    {
+      "id": "s08",
+      "number": "08",
+      "type": "B",
+      "module": "s08",
+      "title": "Varimax 正交旋转 · 二维几何演示",
+      "english": "Orthogonal rotation",
+      "data_kind": "simulation",
+      "data_ref": "s08-rotation",
+      "purpose": "教学模拟：六个二维点不代表原实验载荷；角度不是原 Varimax 优化轨迹",
+      "calculator": "rotation-loadings",
+      "formula": "B=A T(\\theta),\\quad T^{\\mathsf T}T=I",
+      "fullFormula": "T(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix},\\quad B=A T(\\theta),\\quad BB^{\\mathsf T}=AA^{\\mathsf T}",
+      "steps": [
+        "固定载荷点：原始轴与六根向量",
+        "旋转正交基底：A 的投影与角弧",
+        "读取新坐标：行向量右乘 T(θ)",
+        "核对平方范数与正交性：不宣称优化轨迹"
+      ],
+      "parameter": {
+        "key": "angle",
+        "label": "示意旋转角度",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "unit": "°",
+        "affects": "轴、投影、矩阵联动"
+      },
+      "takeaway": "正交变换改变载荷的坐标表达，不改变逐行平方和；教学旋转不是原 Varimax 求解路径。"
+    },
+    {
+      "id": "s12", "number": "12", "type": "B", "module": "s12",
+      "title": "共同度与特殊方差 · 数学示例",
+      "english": "Communality & Uniqueness",
+      "data_kind": "mixed", "data_ref": "t003-group04",
+      "badge": "数学示例 · 报告对照",
+      "purpose": "数学示例 a²+.25²+.20²，ψ=1−h²；两项原报告共同度固定，不随滑块改变",
+      "calculator": "variance-teaching",
+      "parameter": {
+        "key": "loading", "label": "F1 教学载荷",
+        "min": 0, "max": 0.94, "step": 0.01, "unit": "",
+        "affects": "三个平方项、共同度、特殊方差和堆叠条；报告固定对照值不变"
+      },
+      "formula": "h_i^2=\\sum_k b_{ik}^2,\\quad\\psi_i=1-h_i^2",
+      "fullFormula": "\\operatorname{Var}(X_i)=1,\\quad\\operatorname{Cov}(F)=I,\\quad h_i^2=\\sum_k b_{ik}^2,\\quad\\psi_i=1-h_i^2",
+      "steps": ["载荷平方传递到共同度", "特殊方差补足", "两项原报告共同度对照"],
+      "takeaway": "标准化变量中，共同度与特殊方差之和为 1；滑块只改变数学示例。"
+    },
+    {
+      "id": "s13", "number": "13", "type": "B", "module": "s13",
+      "title": "第一题 · 三因子的方差贡献率",
+      "english": "Variance Explained",
+      "data_kind": "mixed", "data_ref": "t003-group04",
+      "badge": "原报告平方和与贡献率",
+      "purpose": "原报告三列 SS 与累计贡献率已核对；cutoff 隐藏的完整载荷仍未知，故不绘逐格平方",
+      "formula": "SS_k=\\sum_{i=1}^{10}b_{ik}^{2},\\quad\\eta_k=SS_k/10",
+      "fullFormula": "\\eta_{1:3}=\\frac{SS_1+SS_2+SS_3}{10}=51.46\\%;\\quad\\text{PAF 贡献率不等于前三特征值占比}",
+      "steps": ["完整载荷平方和公式", "三列 SS 换算百分比", "51.46% 与特征值占比区别"],
+      "takeaway": "报告三因子累计贡献率为 51.46%；它不等于原矩阵前三特征值占比 64.18%。"
+    },
+    {
+      "id": "s14", "number": "14", "type": "E", "module": "s14",
+      "title": "第一题 · 方法、数据和结论边界",
+      "english": "Experiment I Summary",
+      "data_kind": "mixed", "data_ref": "t003-group04",
+      "badge": "原 Excel 矩阵 · 原报告数值",
+      "purpose": "原 Excel 矩阵与脚本 PAF/Varimax 可核；三因子报告数字和解释仍待报告原文核对",
+      "formula": "R\\longrightarrow\\mathrm{PAF}\\longrightarrow\\mathrm{Varimax}\\longrightarrow\\text{解释}",
+      "fullFormula": "R\\approx BB^{\\mathsf T}+\\Psi,\\quad B=AT,\\quad T^{\\mathsf T}T=I;\\quad\\text{报告只打印部分载荷}",
+      "steps": ["矩阵与三因子", "PAF 提取", "正交旋转", "探索性解释"],
+      "takeaway": "报告打印载荷可核，但隐藏格未知；第三因子命名仍是探索性解释。"
+    },
+    {
+      "id": "s15", "number": "15", "type": "A", "module": "s15",
+      "title": "第二题 R 脚本 · 55×7 数据到成分得分",
+      "english": "R Script Walkthrough II",
+      "data_kind": "original", "data_ref": "t003-group05",
+      "badge": "原 R 代码 / 原路径已脱敏",
+      "purpose": "原实验报告4.R 第 26–64 行，含完整注释、空行；公开版原本机路径已脱敏，不运行旧路径",
+      "formula": "X\\longrightarrow R\\longrightarrow\\mathrm{KMO}/\\mathrm{Bartlett}\\longrightarrow\\mathrm{PCA}\\longrightarrow F",
+      "fullFormula": "R=\\operatorname{cor}(X),\\;\\mathrm{KMO}(R),\\;\\operatorname{Bartlett}(R,n=55),\\;\\mathrm{principal}(X,2,\\mathrm{varimax});\\;\\text{原脚本非重算}",
+      "blocks": [
+        {"name":"导入与变量","start":26,"end":35},
+        {"name":"相关与检验","start":36,"end":40},
+        {"name":"特征分解与碎石图","start":41,"end":49},
+        {"name":"旋转主成分","start":50,"end":55},
+        {"name":"得分与排名","start":56,"end":64}
+      ],
+      "code_steps": [
+        {"block":0,"lines":[26,29],"title":"载入包与题目","technical":"保留原脚本分节、两次 library 和空行。","math":"此处没有统计结果。"},
+        {"block":0,"lines":[30,31],"title":"读取原 Excel","technical":"公开版已脱敏原机用户名；原 R 文件不在发布包内；工程数据另以相对路径只读提取。","math":"输入是 55 个国家及地区、七项径赛记录。"},
+        {"block":0,"lines":[32,34],"title":"七列和国家行名","technical":"第 2–8 列设为 x；names 与 rownames 保留原语句。","math":"X 维数 55×7；列名顺序 m100→marathon。"},
+        {"block":1,"lines":[36,37],"title":"建立相关阵","technical":"调用 cor(x)，不改变原记录单位。","math":"R 为 7×7 的 Pearson 相关矩阵。"},
+        {"block":1,"lines":[38,39],"title":"KMO 和 Bartlett","technical":"原脚本以 nrow(x) 传入实际样本量。","math":"KMO 检查偏相关，Bartlett 检验 R=I 的原假设。"},
+        {"block":2,"lines":[41,43],"title":"特征值输出","technical":"eigen(R) 并打印四舍五入到三位的特征值。","math":"显示用舍入不改变后续矩阵本身。"},
+        {"block":2,"lines":[45,48],"title":"碎石图","technical":"完整保留 plot 跨行与 λ=1 水平参考线。","math":"阈值是判断线索，不自动决定后续取二成分。"},
+        {"block":3,"lines":[50,52],"title":"旋转主成分","technical":"principal() 实际设 nfactors=2、rotate=varimax、scores=TRUE、cor=TRUE。","math":"本题是旋转 PCA，不是第一题的 PAF。"},
+        {"block":3,"lines":[53,54],"title":"打印载荷与贡献","technical":"打印 cutoff=.3 的载荷及 Vaccounted。","math":"截断只影响打印，未显示值不等于零。"},
+        {"block":4,"lines":[56,60],"title":"构造 F1 得分表","technical":"取 fa$scores[,1] 与国家名构成数据框。","math":"报告只打印前十与中国得分；真实权重未打印，不由载荷代替。"},
+        {"block":4,"lines":[61,64],"title":"排名与中国","technical":"按升序排序，打印前十与 china；原代码完整保留。","math":"升序方向依原脚本；前十及中国第 13 名已从报告截图核对。"}
+      ],
+      "takeaway": "55×7、两旋转成分及排序代码来自原脚本；真实得分与报告名次仍待输出核对。"
+    },
+    {
+      "id": "s16", "number": "16", "type": "B", "module": "s16",
+      "title": "55×7 径赛记录怎样形成相关阵",
+      "english": "Data to Correlation Matrix",
+      "data_kind": "extended", "data_ref": "t003-group05",
+      "badge": "原 Excel 55×7 / 相关阵独立复算",
+      "purpose": "仅展示前四行；55 行全量只读用于均值、SD 及 7×7 相关阵；不浏览任意国家",
+      "formula": "R=\\operatorname{cor}(X),\\quad X\\in\\mathbb R^{55\\times7}",
+      "fullFormula": "z_{ij}=\\frac{x_{ij}-\\bar x_j}{s_j},\\quad r_{jk}=\\frac1{54}\\sum_{i=1}^{55}z_{ij}z_{ik}",
+      "steps": ["原 Excel 前四行", "七列中心化与尺度", "49 格独立复算相关阵"],
+      "takeaway": "原始 55×7 记录保持只读；图上 7×7 Pearson 阵是可溯源的独立复算。"
+    },
+    {
+      "id": "s17", "number": "17", "type": "B", "module": "s17",
+      "title": "KMO · 相关与偏相关的平方和",
+      "english": "Kaiser–Meyer–Olkin",
+      "data_kind": "mixed", "data_ref": "t003-group05",
+      "badge": "教学模拟 / 原 Excel KMO 独立复算",
+      "purpose": "三变量等相关教学矩阵与原 Excel 七变量 KMO 分区；原报告/R 输出未核实",
+      "calculator": "kmo-teaching",
+      "parameter": {
+        "key":"teaching_t","label":"三变量教学相关 t",
+        "min":0,"max":0.85,"step":0.01,"unit":"",
+        "affects":"模拟相关线、偏相关、平方和及模拟 KMO；原 Excel 复算值不变"
+      },
+      "formula": "\\mathrm{KMO}=\\frac{\\sum_{i<j}r_{ij}^2}{\\sum_{i<j}r_{ij}^2+\\sum_{i<j}q_{ij}^2}",
+      "fullFormula": "q_{ij}=-\\frac{(R^{-1})_{ij}}{\\sqrt{(R^{-1})_{ii}(R^{-1})_{jj}}},\\quad\\mathrm{KMO}=\\frac{\\sum_{i<j}r_{ij}^{2}}{\\sum_{i<j}(r_{ij}^{2}+q_{ij}^{2})}",
+      "steps": ["教学模拟相关网络", "控制第三变量", "相关与偏相关平方和", "教学 KMO", "原 Excel 独立复算 KMO"],
+      "takeaway": "原 Excel 独立复算 KMO≈0.838；原报告/R 输出待核，模拟值不得与其混写。"
+    },
+    {
+      "id": "s18", "number": "18", "type": "B", "module": "s18",
+      "title": "Bartlett 球形检验 · 从行列式到 p 值",
+      "english": "Bartlett's Test of Sphericity",
+      "data_kind": "extended", "data_ref": "t003-group06",
+      "badge": "原 Excel / Bartlett 独立复算",
+      "purpose": "55×7 原表相关阵独立复算 det/ln|R|/χ²/df/p；原 R 打印和报告待核",
+      "formula": "\\chi^2=-\\left[n-1-\\frac{2p+5}{6}\\right]\\ln|R|",
+      "fullFormula": "H_0:R=I,\\quad n=55,\\;p=7,\\;df=p(p-1)/2=21,\\quad \\chi^2=-\\left[54-\\frac{19}{6}\\right]\\ln|R|",
+      "steps": ["单位阵与原相关阵", "相关阵行列式", "对数行列式", "χ² 与 df", "p 值与推论边界"],
+      "takeaway": "独立复算拒绝 R=I；拒绝球形原假设并不单独证明因子模型适合。"
+    },
+    {
+      "id": "s19", "number": "19", "type": "B", "module": "s19",
+      "title": "计量单位 · 协方差变化而相关不变",
+      "english": "Measurement Units",
+      "data_kind": "mixed", "data_ref": "t003-group06",
+      "badge": "原 Excel 统计量独立复算 / 单位展示",
+      "purpose": "由原 Excel 复算 SD、协方差及相关；c=60 是马拉松分钟转秒，仅更改展示状态",
+      "calculator": "unit-scaling",
+      "parameter": {
+        "key":"scale","label":"马拉松正向尺度倍率 c",
+        "min":1,"max":60,"step":1,"unit":" 倍",
+        "affects":"展示的马拉松 SD 和与 100m 的协方差；原 Excel 数据与 Pearson r 保持不变"
+      },
+      "formula": "\\operatorname{Cov}(X,cY)=c\\operatorname{Cov}(X,Y),\\quad\\operatorname{Cor}(X,cY)=\\operatorname{Cor}(X,Y)",
+      "fullFormula": "c>0,\\quad s_{cY}=cs_Y,\\quad \\operatorname{Cov}(X,cY)=c\\operatorname{Cov}(X,Y),\\quad r_{X,cY}=r_{X,Y}",
+      "steps": ["原单位秒/分钟", "教学尺度 c，60 为分钟到秒", "标准化相关不变"],
+      "takeaway": "c=60 换算显示时协方差与 SD 同比例放大，但正向比例不改变相关系数。"
+    },
+    {
+      "id": "s21", "number": "21", "type": "B", "module": "s21",
+      "title": "成分数 · λ>1 规则和脚本选择不同",
+      "english": "Number of Components",
+      "data_kind": "extended", "data_ref": "t003-group06",
+      "badge": "原 Excel 特征值独立复算 / 原 R 取 2",
+      "purpose": "相关阵仅一个 λ>1；原 R principal 明确取二成分；理由需原报告核实",
+      "formula": "Rv_i=\\lambda_i v_i,\\quad\\sum_{i=1}^{7}\\lambda_i=7",
+      "fullFormula": "\\lambda_1>1,\\quad\\lambda_2<1;\\quad\\text{原 R 仍设置 }m=2,\\quad (\\lambda_1+\\lambda_2)/7\\approx92.28\\%",
+      "steps": ["仅第一项大于 1", "原脚本选择保留二成分", "独立特征值累计占比"],
+      "takeaway": "λ>1 仅选一项；原脚本设二成分是另一个选择，累计特征值占比 92.28%。"
+    },
+    {
+      "id": "s20",
+      "number": "20",
+      "type": "D",
+      "module": "s20",
+      "title": "标准化思路 · 平移与缩放",
+      "english": "Standardization",
+      "data_kind": "mixed",
+      "data_ref": "s20-standardization",
+      "badge": "原表数据 / 独立复算",
+      "purpose": "原表 55 行；100 m 高斯核 KDE、均值与样本标准差为独立复算，原报告舍入待核",
+      "calculator": "standardization",
+      "formula": "z_{ij}=\\frac{x_{ij}-\\bar x_j}{s_j}",
+      "fullFormula": "\\bar x_j=\\frac1n\\sum_{i=1}^{n}x_{ij},\\qquad s_j^2=\\frac1{n-1}\\sum_{i=1}^{n}(x_{ij}-\\bar x_j)^2,\\qquad z_{ij}=\\frac{x_{ij}-\\bar x_j}{s_j}",
+      "formula_terms": [
+        "center",
+        "scale",
+        "z"
+      ],
+      "steps": [
+        "原始数据：55 行 × 7 项",
+        "中心化：每列减去该列均值",
+        "标准化：再除以样本标准差",
+        "核对：均值≈0，方差≈1"
+      ],
+      "takeaway": "标准化先平移再缩放；它消除量纲差异，但不改变观测的相对顺序。"
+    },
+    {
+      "id": "s22", "number": "22", "type": "B", "module": "s22",
+      "title": "二维载荷空间 · 独立复算的正交变换",
+      "english": "Two-Dimensional Loading Space",
+      "data_kind": "extended", "data_ref": "t003-group07",
+      "badge": "原 Excel A/B/T 独立复算 · 非原 R 输出",
+      "purpose": "A 与原 Excel 特征对逐项吻合；T/B 从 HTML 原型取并与 A@T 校验；报告打印载荷另行保存",
+      "formula": "A=V_2\\Lambda_2^{1/2},\\quad B=AT,\\quad T^{\\mathsf T}T=I",
+      "fullFormula": "A=V_2\\Lambda_2^{1/2},\\;B=AT,\\; T^{\\mathsf T}T=I,\\;BB^{\\mathsf T}=AA^{\\mathsf T};\\;\\text{Excel 独立复算，非原 R 输出}",
+      "steps": ["原 Excel 的 A", "全程正交的坐标变换", "原型 T 与 B 逐项复算核对"],
+      "takeaway": "正交旋转保持各行载荷平方和；此处仅是独立复算结构，不替换原 R 输出。"
+    },
+    {
+      "id": "s23", "number": "23", "type": "B", "module": "s23",
+      "title": "旋转载荷与贡献 · 同一 B 逐格平方",
+      "english": "Rotated Loadings and Variance",
+      "data_kind": "extended", "data_ref": "t003-group07",
+      "badge": "Excel 独立复算 B",
+      "purpose": "14 格 B 各自平方并按列汇总 SS；与 A 正交不变的总平方和核对",
+      "formula": "SS_k=\\sum_{i=1}^7 b_{ik}^2,\\quad\\eta_k=SS_k/7",
+      "fullFormula": "B=AT,\\quad SS_k=\\sum_i b_{ik}^2,\\quad\\sum_{ik}b_{ik}^2=\\sum_{ik}a_{ik}^2;\\quad\\text{独立复算，非原 R 打印}",
+      "steps": ["七行两列独立 B", "每格平方并按列汇总", "旋转前后 SS 总和一致"],
+      "takeaway": "正交旋转重分配两列平方和，总平方和不变；独立 B 与报告 B 数值不同。"
+    },
+    {
+      "id": "s24", "number": "24", "type": "C", "module": "s24",
+      "title": "成分命名疑问 · 同号结构和符号任意性",
+      "english": "Component-Naming Question",
+      "data_kind": "extended", "data_ref": "t003-group07",
+      "badge": "独立 B · 报告 RC2 已核",
+      "purpose": "独立 B 与原报告 RC2 均为七项同正但数值不同；整列乘 −1 时对应得分方向亦反转",
+      "formula": "B'=B\\operatorname{diag}(1,-1),\\quad F'_2=-F_2",
+      "fullFormula": "B'B'^{\\mathsf T}=BB^{\\mathsf T},\\quad |B'_{i2}|=|B_{i2}|,\\quad SS'_2=SS_2,\\quad F'_2=-F_2",
+      "steps": ["独立 B 与报告打印对照", "七项同号结构", "整列与得分同时符号翻转"],
+      "takeaway": "整列翻转保留绝对载荷、共同度、同号结构与解释方差；对应得分变号，数值大小顺序反转。"
+    },
+    {
+      "id": "s25", "number": "25", "type": "D", "module": "s25",
+      "title": "两列怎样得到不同名字 · 差值、夹角与 45° 参照",
+      "english": "Renaming the Two Components",
+      "data_kind": "extended", "data_ref": "t003-group07",
+      "badge": "独立复算 B · 建议名探索性",
+      "purpose": "双列载荷、逐项差值和二维夹角全部来自独立复算 B；45° 只比较两列大小，不是显著性阈值",
+      "formula": "\\Delta_i=b_{i1}-b_{i2},\\quad \\cos\\theta=\\frac{\\boldsymbol b_1\\cdot\\boldsymbol b_2}{\\lVert\\boldsymbol b_1\\rVert\\lVert\\boldsymbol b_2\\rVert}",
+      "fullFormula": "B=AT,\\quad \\Delta_i=b_{i1}-b_{i2};\\quad\\text{所绘 B 为独立复算，与原报告载荷分开}",
+      "steps": ["第一列与变量关系", "第二列、逐项差值与点位", "探索性命名与 45° 边界"],
+      "takeaway": "命名依据两列相对结构；45° 是比较参照，不是显著性阈值。"
+    },
+    {
+      "id": "s26",
+      "number": "26",
+      "type": "B",
+      "module": "s26",
+      "title": "成分得分 · 行×列乘加",
+      "english": "Component score calculation",
+      "data_kind": "simulation",
+      "data_ref": "s26-score",
+      "purpose": "教学模拟三项乘加；真实 fa$weights 未打印，报告只提供前十与中国得分",
+      "calculator": "score-product",
+      "parameter": {
+        "key": "w1",
+        "label": "第一项教学权重 w₁",
+        "min": -1,
+        "max": 1,
+        "step": 0.05,
+        "unit": "",
+        "affects": "只影响三项模拟的首项及累计得分"
+      },
+      "formula": "f_{ik}=\\sum_{j=1}^{p}z_{ij}w_{jk}",
+      "fullFormula": "F=ZW,\\quad F_{55\\times2}=Z_{55\\times7}W_{7\\times2},\\quad f_{ik}=\\sum_{j=1}^{7}z_{ij}w_{jk}",
+      "steps": [
+        "辨清矩阵维度：Z(55×7) · W(7×2)",
+        "选定一行与一列：示例仅取三项",
+        "逐格对应相乘：有符号乘积",
+        "累计三项模拟得分：不代替报告得分",
+        "教学探索：只改变模拟权重 w₁"
+      ],
+      "takeaway": "得分是标准化观测与得分系数的乘加；载荷不等于系数，真实 W 与完整得分未打印。"
+    },
+    {
+      "id": "s27", "number": "27", "type": "B", "module": "s27",
+      "title": "国家排名 · 第一成分升序前十与中国",
+      "english": "Country Ranking",
+      "data_kind": "mixed", "data_ref": "t003-group08",
+      "badge": "原报告打印得分与名次",
+      "purpose": "前十及中国第 13 名已从原 .doc 的 R 输出截图逐项核对；其他 44 条得分未打印",
+      "formula": "\\operatorname{rank}(F_{i1},\\text{ties.method=min})",
+      "fullFormula": "\\text{第一成分得分升序；原报告打印前十及中国第 13 名}",
+      "steps": ["原报告前十", "中国单独列出", "55 位范围与解释边界"],
+      "takeaway": "报告中中国第一成分排名第 13；成分排名不是综合实力。"
+    },
+    {
+      "id": "s28", "number": "28", "type": "C", "module": "s28",
+      "title": "排名异常证据 · 七项逐项帕累托支配",
+      "english": "Ranking Anomaly Evidence",
+      "data_kind": "mixed", "data_ref": "s29-ranking",
+      "badge": "原 Excel 七项 · 报告名次",
+      "purpose": "美国七项用时逐项短于 dprkorea；原报告 dprkorea 排名第一，真实 fa$weights 未打印",
+      "formula": "x^{\\mathrm{USA}}_j<x^{\\mathrm{DPRK}}_j\\;\\forall j\\;\\Longrightarrow\\;\\text{帕累托支配}",
+      "fullFormula": "\\forall j=1,\\dots,7:\\;x^{\\mathrm{USA}}_j<x^{\\mathrm{DPRK}}_j;\\quad\\text{逐项原表事实，非原排名输出}",
+      "steps": ["前三项用时差", "展开七项差额", "帕累托支配与排名结论边界"],
+      "takeaway": "美国七项均更快，却在报告第一成分排序中落后于朝鲜；得分方向须结合权重解释。"
+    },
+    {
+      "id": "s29",
+      "number": "29",
+      "type": "D",
+      "module": "s29",
+      "title": "排名异常的数学解释与解决思路",
+      "english": "Ranking analysis",
+      "data_kind": "mixed",
+      "data_ref": "s29-ranking",
+      "badge": "数学示例 · 非负权重研究延伸",
+      "purpose": "承接原表与原报告排名；R⁻¹B 示例和非负权重延伸均不代表原 fa$weights",
+      "calculator": "ranking-model",
+      "formula": "W=R^{-1}B,\\qquad S=\\sum_{j=1}^{7}\\omega_j\\frac{x_j}{c_j}",
+      "fullFormula": "W=R^{-1}B;\\qquad \\omega_j\\ge 0,\\;\\sum_{j=1}^{7}\\omega_j=1;\\qquad S=\\sum_{j=1}^{7}\\omega_j\\frac{x_j}{c_j};\\qquad \\text{原得分系数尚未取得}",
+      "formula_terms": [
+        "inverse",
+        "weights",
+        "score"
+      ],
+      "parameters": [
+        {
+          "key": "w",
+          "label": "教学方向系数 w",
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "unit": "",
+          "affects": "只改变 f=wz 教学直线的方向与斜率，不代表原实验权重"
+        },
+        {
+          "key": "share",
+          "label": "短跑总权重 ωs",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "",
+          "affects": "短跑 3 项与耐力 4 项的组内等权；两组总和为 1"
+        }
+      ],
+      "steps": [
+        "原表逐项比较：美国七项均低于朝鲜",
+        "负权重机制：R⁻¹B 可产生负得分系数",
+        "单调性：非负归一权重下美国仍更低",
+         "边界：报告排名已核、原权重未知"
+      ],
+      "takeaway": "负权重可反转评价方向；非负归一模型保持逐项优势。未核实原 fa$weights 前，不宣称已证明原排名异常的具体原因。"
+    },
+    {
+      "id": "s30", "number": "30", "type": "E", "module": "s30",
+      "title": "第二题 · 数据到排名的七阶段流程",
+      "english": "Experiment II Summary",
+      "data_kind": "mixed", "data_ref": "t003-group09",
+      "badge": "数据 · 方法 · 报告排名",
+      "purpose": "X→Z→R→A→B→F→Rank 连续传递；KMO/Bartlett 与成分数旁路；真实权重未知，报告前十/中国名次已核",
+      "formula": "X\\to Z\\to R\\to A\\to B\\to F\\to\\mathrm{Rank}",
+      "fullFormula": "Z_{ij}=\\frac{x_{ij}-\\bar x_j}{s_j},\\;R=\\operatorname{cor}(X),\\;A=V_2\\Lambda_2^{1/2},\\;B=AT,\\;F=ZW;\\;\\text{W 未打印}",
+      "steps": ["原始 55×7", "标准化 Z", "相关阵 7×7", "主成分 A", "旋转 B", "得分 F（部分已核）", "排名（报告已核）"],
+      "takeaway": "脚本定义从数据到排序的路径；报告打印前十与中国名次，其余得分和权重未知。"
+    },
+    {
+      "id": "s31", "number": "31", "type": "E", "module": "s31",
+      "title": "PAF 与 PCA · 对角线、方差和残差的分界",
+      "english": "PAF versus PCA",
+      "data_kind": "mixed", "data_ref": "t003-group09",
+      "badge": "原 R 脚本方法已核 · 数值示意",
+      "purpose": "PAF 以 h² 替换对角解释公共方差，PCA 保留完整相关阵解释总方差；两类残差不同",
+      "formula": "R^{*}=R-I+\\operatorname{diag}(h^2)\\approx LL^{\\mathsf T}",
+      "fullFormula": "R^{*}=R-\\Psi\\approx LL^{\\mathsf T},\\quad R\\approx LL^{\\mathsf T}+\\Psi;\\quad \\text{PCA: }R=V\\Lambda V^{\\mathsf T};\\quad \\text{均用 Varimax，残差不可混同}",
+      "steps": ["对角线含义", "模型公式与残差", "第一题 10→3 / 第二题 7→2"],
+      "takeaway": "PAF 解释公共方差并保留特殊方差；PCA 解释总方差；对角线替换是两模型的关键分界。"
+    },
+    {
+      "id": "s32", "number": "32", "type": "E", "module": "s32",
+      "title": "实验总结 · 统计结构不等于评价目标",
+      "english": "Conclusions",
+      "data_kind": "mixed", "data_ref": "t003-group09",
+      "badge": "原报告结果 · 独立复算",
+      "purpose": "沿两条路径收束；64.18%/92.28%/KMO/Bartlett 为独立复算，51.46%/中国 #13 已核原报告",
+      "formula": "\\text{Data}\\to\\text{Structure}\\to\\text{Interpretation}",
+      "fullFormula": "\\text{PAF }10\\to3,\\;\\text{PCA }7\\to2;\\quad \\text{统计结构帮助解释数据，但不等于实际评价目标}",
+      "steps": ["两条路径的成果", "解释与应用边界", "最终结论"],
+      "takeaway": "统计结构帮助理解数据，却不等于实际评价目标。"
+    }
+  ],
+  "planned": [
+    [
+      "01",
+      "序章",
+      "实验背景与研究目的 / Purpose"
+    ],
+    [
+      "02",
+      "序章",
+      "正交因子分析基本原理 / Orthogonal factors"
+    ],
+    [
+      "03",
+      "序章",
+      "两道题技术路线 / Two workflows"
+    ],
+    [
+      "04",
+      "A",
+      "实验一完整 R 代码 / R script I"
+    ],
+    [
+      "05",
+      "B",
+      "相关系数矩阵 / Correlation matrix"
+    ],
+    [
+      "06",
+      "B",
+      "特征值与因子数量 / Eigenvalues"
+    ],
+    [
+      "07",
+      "B",
+      "主轴因子法 / PAF"
+    ],
+    [
+      "08",
+      "B",
+      "Varimax 正交旋转 / Rotation"
+    ],
+    [
+      "09",
+      "B",
+      "因子载荷与命名 / Loadings"
+    ],
+    [
+      "10",
+      "C",
+      "F3 命名问题 / Naming F3"
+    ],
+    [
+      "11",
+      "D",
+      "F3 命名解决思路 / F3 interpretation"
+    ],
+    [
+      "12",
+      "B",
+      "共同度与特殊方差 / Communality"
+    ],
+    [
+      "13",
+      "B",
+      "方差贡献率 / Variance accounted"
+    ],
+    [
+      "14",
+      "E",
+      "第一题数学与成果汇总 / Summary I"
+    ],
+    [
+      "15",
+      "A",
+      "实验二完整 R 代码 / R script II"
+    ],
+    [
+      "16",
+      "B",
+      "原始数据与相关矩阵 / Data to R"
+    ],
+    [
+      "17",
+      "B",
+      "KMO 检验 / KMO"
+    ],
+    [
+      "18",
+      "B",
+      "Bartlett 球形检验 / Bartlett"
+    ],
+    [
+      "19",
+      "C",
+      "不同计量单位问题 / Measurement scale"
+    ],
+    [
+      "20",
+      "D",
+      "标准化思路 / Z-score"
+    ],
+    [
+      "21",
+      "B",
+      "特征值与因子数量 / Scree plot"
+    ],
+    [
+      "22",
+      "B",
+      "主成分提取与旋转 / Rotated PCA"
+    ],
+    [
+      "23",
+      "B",
+      "两个因子的解释 / Component loadings"
+    ],
+    [
+      "24",
+      "C",
+      "因子命名是否合理 / Naming question"
+    ],
+    [
+      "25",
+      "D",
+      "因子解释完善 / Interpretation"
+    ],
+    [
+      "26",
+      "B",
+      "因子得分计算 / Scores"
+    ],
+    [
+      "27",
+      "B",
+      "国家排名 / Ranking"
+    ],
+    [
+      "28",
+      "C",
+      "排名异常 / Unexpected rankings"
+    ],
+    [
+      "29",
+      "D",
+      "异常排名解释 / Ranking analysis"
+    ],
+    [
+      "30",
+      "E",
+      "第二题数学与成果汇总 / Summary II"
+    ],
+    [
+      "31",
+      "终章",
+      "两题方法对比 / PAF vs PCA"
+    ],
+    [
+      "32",
+      "终章",
+      "成果与研究局限 / Conclusions"
+    ]
+  ]
+}

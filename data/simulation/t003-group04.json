@@ -1,0 +1,21 @@
+{
+  "id": "t003-group04",
+  "data_kind": "mixed",
+  "display_label": "教学模拟 / 原报告截图已核共同度及 SS",
+  "source_file": "01_原始实验材料区/实验报告4.doc、实验报告4.R；02_GPT架构设计区/01_HTML设计原型/S10-S12.html、S13-S15.html",
+  "source_locator": "报告内嵌 image7.png 的 fa1$communality/fa1$Vaccounted；R 代码 fa(...,nfactors=3,fm='pa',rotate='varimax')；原型教学模型",
+  "extraction_method": "教学模拟照原型 a²+.25²+.20²，a∈[0,.94]；报告截图只读提取并人工核对共同度与 SS；另复核减法和 SS/10 算术，未由截断载荷补造",
+  "verification": "T004 逐项核对原 .doc 内嵌 image7.png：原型两项共同度与三项 SS 与报告打印一致；截断的其他载荷不可当 0。报告三 SS 累计 51.460367%，不是原矩阵前三特征值的 64.18%。",
+  "parameter_defaults": {"loading": 0.75},
+  "fixed_loadings": [0.25, 0.2],
+  "prototype_unverified_communalities": [
+    {"name": "100米", "h2": 0.8648394, "psi": 0.1351606},
+    {"name": "撑竿跳高", "h2": 0.2648339, "psi": 0.7351661}
+  ],
+  "prototype_unverified_ss": [2.2274895, 2.0377116, 0.88083564],
+  "report_verified_ss": [2.2274895, 2.0377116, 0.88083564],
+  "report_verified_communalities": [0.8648394, 0.5908972, 0.8303697, 0.3895686, 0.5794482, 0.3693001, 0.5434605, 0.2648339, 0.2265410, 0.4867781],
+  "report_source": "01_原始实验材料区/实验报告4.doc 的内嵌 image7.png；截图逐格转录见 data/report/t004-report-extracted.json",
+  "excel_matrix_dimension": 10,
+  "factor_count_from_r": 3
+}

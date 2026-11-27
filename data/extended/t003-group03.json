@@ -1,0 +1,41 @@
+{
+  "id": "t003-group03",
+  "data_kind": "mixed",
+  "display_label": "原报告截图打印载荷 / 原型旧转录 / 原 Excel 相关格",
+  "source_file": "01_原始实验材料区/实验报告4.doc；02_GPT架构设计区/01_HTML设计原型/S07-S09.html、S10-S12.html；01_原始实验材料区/十项运动成绩的相关系数矩阵.xlsx",
+  "source_locator": "报告内嵌 image7.png 载荷打印；原型旧 L 数组；Excel Sheet1!E10/H10",
+  "extraction_method": "只读转换 .doc 临时副本，人工逐格核对截图并单列报告打印值；原型旧 L 保留；空格为 null，绝非 0；相关值核对原 Excel",
+  "verification": "T004 已核对原 .doc 截图 image7.png：原型的跳远与跳高转录不一致；新增 report_printed_loadings 为报告打印值，原型数组保留作差异记录。未显示格仍为 null，不是 0；两项原 Excel 相关 .39/.17 已核。",
+  "printed_cutoff": 0.3,
+  "variable_names": ["100米", "跳远", "铅球", "跳高", "400米", "110米跨栏", "铁饼", "撑竿跳高", "标枪", "1500米"],
+  "prototype_printed_loadings": [
+    [0.908, null, null],
+    [0.680, 0.312, null],
+    [null, 0.879, null],
+    [0.396, 0.360, null],
+    [0.667, null, 0.364],
+    [0.469, 0.367, null],
+    [null, 0.717, null],
+    [null, 0.328, 0.311],
+    [null, 0.467, null],
+    [null, null, 0.692]
+  ],
+  "report_printed_loadings": [
+    [0.908, null, null],
+    [0.660, 0.352, null],
+    [null, 0.879, null],
+    [0.398, 0.380, null],
+    [0.667, null, 0.364],
+    [0.469, 0.367, null],
+    [null, 0.717, null],
+    [null, 0.328, 0.311],
+    [null, 0.467, null],
+    [null, null, 0.692]
+  ],
+  "report_source": "01_原始实验材料区/实验报告4.doc 的内嵌 image7.png；逐格转录见 data/report/t004-report-extracted.json",
+  "excel_correlations": {
+    "400米—1500米": 0.39,
+    "撑竿跳高—1500米": 0.17
+  },
+  "unverified_warning": "原型转录值待原报告逐项核对；null 代表未显示，无法据此补齐共同度或相关重建。"
+}
