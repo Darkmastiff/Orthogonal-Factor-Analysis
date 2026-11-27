@@ -1,11 +1,11 @@
 {
   "id": "t003-group05",
   "data_kind": "mixed",
-  "display_label": "原 R 脚本 26–64 行逐字 / 原 Excel 55×7 只读 / 独立复算相关与 KMO",
+  "display_label": "原 R 脚本 26–64 行 / 公开版路径脱敏 / 原 Excel 55×7 只读 / 独立复算相关与 KMO",
   "source_file": "01_原始实验材料区/实验报告4.R；01_原始实验材料区/不同国家及地区的女子径赛记录.xlsx",
   "source_locator": "实验报告4.R 原文件第 26–64 行；Sheet1!A1:H56",
-  "extraction_method": "原脚本 read_text splitlines() 原样提取含空行；openpyxl 只读 Excel 第 2–56 行第 2–8 列；NumPy 样本相关 corrcoef、精度不截断逆相关偏相关及全局 KMO",
-  "verification": "脚本代码原样保留；Excel 55×7 与列顺序核对；相关阵/KMO 为独立补充复算，未取得原 psych::KMO 输出或原报告原文；模拟三变量矩阵另算",
+  "extraction_method": "原脚本 read_text splitlines() 提取含空行；公开版仅将本机用户名替换为 <USER>；openpyxl 只读 Excel 第 2–56 行第 2–8 列；NumPy 样本相关 corrcoef、精度不截断逆相关偏相关及全局 KMO",
+  "verification": "脚本代码逐行保留，公开版仅将本机用户名脱敏；Excel 55×7 与列顺序核对；相关阵/KMO 为独立补充复算，未取得原 psych::KMO 输出或原报告原文；模拟三变量矩阵另算",
   "script_start_line": 26,
   "script": "# 第二题\nlibrary(readxl)\nlibrary(psych)\n\n# 读取数据\ndat <- read_excel(\"C:/Users/<USER>/Desktop/不同国家及地区的女子径赛记录.xlsx\", sheet = 1)\nx <- as.data.frame(dat[, 2:8])\nnames(x) <- c(\"m100\",\"m200\",\"m400\",\"m800\",\"m1500\",\"m3000\",\"marathon\")\nrownames(x) <- dat$Country\n\n# 相关系数矩阵、KMO和Bartlett检验\nR <- cor(x)\nKMO(R)\ncortest.bartlett(R, n = nrow(x))\n\n# 特征值\neig <- eigen(R)\nprint(round(eig$values, 3))\n\n# 碎石图\nplot(eig$values, type = \"b\", pch = 19,\n     xlab = \"因子序号\", ylab = \"特征值\", main = \"碎石图\")\nabline(h = 1, lty = 2)\n\n# 标准化后的因子分析\nfa <- principal(x, nfactors = 2, rotate = \"varimax\",\n                scores = TRUE, cor = TRUE)\nprint(fa$loadings, cutoff = 0.3)\nprint(fa$Vaccounted)\n\n# 第一因子得分与排名\nscore <- data.frame(\n  Country = rownames(x),\n  F1 = fa$scores[,1]\n)\nscore$rank <- rank(score$F1, ties.method = \"min\")\nscore <- score[order(score$F1), ]\nprint(head(score, 10))\nprint(score[score$Country == \"china\", ])",
   "r_column_names": [

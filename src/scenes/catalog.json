@@ -230,7 +230,7 @@
       "data_kind": "original",
       "data_ref": "s04-code",
       "badge": "原 R 脚本 / 路径脱敏展示",
-      "purpose": "原 R 脚本第一题展示（公开版路径已脱敏）；旧本机路径只作历史代码，不作为工程读数路径",
+      "purpose": "原 R 脚本第一题展示（公开版路径已脱敏）；公开版旧本机用户名已脱敏，只作历史代码，不作为工程读数路径",
       "calculator": null,
       "formula": "R\\;\\longrightarrow\\;\\{\\lambda_i\\}\\;\\longrightarrow\\;\\mathrm{PAF}\\;\\longrightarrow\\;\\mathrm{Varimax}",
       "fullFormula": "R\\boldsymbol v_i=\\lambda_i\\boldsymbol v_i,\\qquad \\hat\\Psi=\\operatorname{diag}(1-h_i^2),\\qquad A,\\qquad T_{\\mathrm{varimax}}",
@@ -420,7 +420,7 @@
           "math": "贡献率描述各因子解释的总方差，不等同于特征值占比。"
         }
       ],
-      "takeaway": "代码块与当前行两层高亮同时存在；原脚本逐字保留，统计结论仍以原件核实为准。"
+      "takeaway": "代码块与当前行两层高亮同时存在；原脚本代码逐行保留，公开版仅将本机用户名脱敏，统计结论仍以原件核实为准。"
     },
     {
       "id": "s05", "number": "05", "type": "B", "module": "s05",
