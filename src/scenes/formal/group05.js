@@ -72,7 +72,7 @@ export function renderS15(host, scene, context) {
   const caption = node("div", "s04-caption");
   stage.append(head, scroller, caption);
   const side = node("aside", "formal-side s04-side");
-  side.append(node("div", "formal-source", "原脚本 26–64 行逐字含空行 · 旧本机路径仅展示"));
+  side.append(node("div", "formal-source", "原脚本 26–64 行 · 公开版路径脱敏 · 含空行"));
   const title = node("div", "s04-step-title");
   const technical = node("p", "s04-explain-text"), math = node("p", "s04-explain-text");
   const technicalCard = node("div", "s04-explain-card");

@@ -38,7 +38,7 @@ export function renderS04(host, scene, _context) {
   const caption = node("div", "s04-caption");
   stage.append(head, scroller, caption);
   const side = node("aside", "formal-side s04-side");
-  side.append(node("div", "formal-source", "原 R 脚本 · 逐字展示 · 非重算"));
+  side.append(node("div", "formal-source", "原 R 脚本 · 公开版路径脱敏 · 非重算"));
   const title = node("div", "s04-step-title");
   const technical = node("p", "s04-explain-text");
   const math = node("p", "s04-explain-text");
